@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Bebas_Neue } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header";
+import MovieProvider from "@/components/MovieProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const bebas = Bebas_Neue({
+  variable: "--font-display",
+  weight: "400",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   title: "CinePick",
-  description: "apresentar filmes de maneira aleatória",
+  description: "Descubra e escolha o que assistir hoje",
 };
 
 export default function RootLayout({
@@ -23,11 +26,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html lang="pt-BR">
+      <body className={`${geistSans.variable} ${bebas.variable} antialiased`}>
+        <MovieProvider>
+          <Header />
+          <main>{children}</main>
+        </MovieProvider>
       </body>
     </html>
   );
